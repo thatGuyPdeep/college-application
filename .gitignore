@@ -1,0 +1,59 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Local data directories (never commit)
+data/raw/
+data/incoming/
+data/processed/
+data/rejected/
+data/google_sheets_import/
+
+# Generated outputs, caches, debug dumps
+data/output/*
+!data/output/README.md
+!data/output/.gitkeep
+!data/output/errors/
+!data/output/logs/
+data/output/errors/*
+data/output/logs/*
+!data/raw/.gitkeep
+!data/raw/recruitment/.gitkeep
+!data/output/errors/.gitkeep
+!data/output/logs/.gitkeep
+!data/input_pdfs/.gitkeep
+
+# Applicant documents & spreadsheets
+*.pdf
+*.doc
+*.docx
+*.xlsx
+*.xls
+*.csv
+
+# OS
+Thumbs.db

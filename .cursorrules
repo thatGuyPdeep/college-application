@@ -1,0 +1,54 @@
+# Python
+
+- Use Python 3.11+ (prefer 3.12 when available).
+- Use type hints everywhere.
+- Follow PEP 8.
+- Keep functions under 40 lines where practical.
+- Use Pydantic models for structured data.
+- Avoid global variables.
+- Write modular code.
+
+# Architecture
+
+- Separate extraction, validation, and exporting.
+- Do not mix business logic with I/O.
+- Keep all configuration in `src/config.py` or `.env`.
+- Follow docs in `/docs` before changing contracts (models, CSV columns, prompt schema).
+
+# Error Handling
+
+- Never silently ignore exceptions.
+- Log every failure.
+- Continue processing remaining PDFs after per-file errors.
+
+# LLM
+
+- All prompts must produce JSON only.
+- Validate every response with Pydantic.
+- Never trust LLM output without validation.
+- Never invent missing fields; use null / empty lists.
+
+# CSV
+
+- Generate Excel-friendly CSV files (UTF-8 with BOM when writing for Excel).
+- Expand nested arrays into numbered columns.
+- Preserve Unicode.
+
+# Code Quality
+
+- Prefer readability over cleverness.
+- Add docstrings to public functions.
+- Use logging instead of print for operational output.
+- Write reusable modules.
+- Do not implement OCR until the OCR interface phase; keep hooks only.
+
+# Testing
+
+- Add tests for every public module.
+- Keep code easy to extend with OCR support later.
+- Prefer fixtures under `tests/fixtures/`.
+
+# Scope Discipline
+
+- Do not expand scope beyond the current development phase without updating `docs/DEVELOPMENT_PLAN.md`.
+- Match field names and JSON keys to `docs/DATA_MODELS.md`.
